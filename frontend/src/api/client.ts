@@ -11,11 +11,16 @@ import type {
 } from '../types/invoice';
 
 const RAW_ENV_BASE = (import.meta.env.VITE_API_BASE_URL || '').trim().replace(/\/+$/, '');
+const DEFAULT_PROD_API = 'https://invoiceguard-ai-1-btys.onrender.com';
 const API_BASE =
   RAW_ENV_BASE ||
-  (typeof window !== 'undefined' && window.location.port === '5173'
-    ? 'http://127.0.0.1:8000'
-    : '');
+  (typeof window !== 'undefined' && ['localhost', '127.0.0.1'].includes(window.location.hostname)
+    ? window.location.port === '5173'
+      ? 'http://127.0.0.1:8000'
+      : ''
+    : typeof window !== 'undefined'
+      ? DEFAULT_PROD_API
+      : '');
 
 export class ApiError extends Error {
   status: number;

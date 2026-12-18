@@ -51,6 +51,16 @@ def create_app() -> FastAPI:
             content={"detail": "An unexpected internal error occurred while processing the request."},
         )
 
+    @app.get("/", tags=["health"])
+    def root_info():
+        return {
+            "status": "ok",
+            "app": settings.app_name,
+            "docs": "/docs",
+            "health": "/api/health",
+            "frontend": "https://frontend-ruby-five-86.vercel.app",
+        }
+
     @app.get("/api/health", tags=["health"])
     def health_check():
         return {
