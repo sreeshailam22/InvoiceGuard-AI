@@ -51,6 +51,18 @@ async function request<T>(path: string, init?: RequestInit): Promise<T> {
   }
 
   if (!res.ok) {
+    if (
+      res.status === 404 &&
+      !API_BASE &&
+      typeof window !== 'undefined' &&
+      !['localhost', '127.0.0.1'].includes(window.location.hostname)
+    ) {
+      throw new ApiError(
+        'Backend API is not connected (VITE_API_BASE_URL is not set in Vercel, so /api requests returned 404). Deploy the backend on Render, set VITE_API_BASE_URL in Vercel Environment Variables, and redeploy.',
+        res.status,
+        parsed,
+      );
+    }
     const message =
       typeof parsed?.detail === 'string'
         ? parsed.detail
