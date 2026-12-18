@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { Component, useEffect, useState, type ReactNode } from 'react';
 import { BrowserRouter, Route, Routes } from 'react-router-dom';
 import { api } from './api/client';
 import { Layout } from './components/Layout';
@@ -9,6 +9,28 @@ import { InvoiceDetailPage } from './pages/InvoiceDetailPage';
 import { DuplicatesPage } from './pages/DuplicatesPage';
 import { AuditHistoryPage } from './pages/AuditHistoryPage';
 import { SettingsPage } from './pages/SettingsPage';
+
+class ErrorBoundary extends Component<{ children: ReactNode }, { error: Error | null }> {
+  state = { error: null as Error | null };
+
+  static getDerivedStateFromError(error: Error) {
+    return { error };
+  }
+
+  render() {
+    if (this.state.error) {
+      return (
+        <div className="min-h-screen bg-slate-50 flex items-center justify-center p-6">
+          <div className="max-w-lg w-full rounded-xl border border-rose-200 bg-white p-6 shadow-sm space-y-2">
+            <h1 className="text-base font-semibold text-rose-900">Application Error</h1>
+            <p className="text-xs text-slate-600">{this.state.error.message}</p>
+          </div>
+        </div>
+      );
+    }
+    return this.props.children;
+  }
+}
 
 export function AppRoutes() {
   const [aiMode, setAiMode] = useState('demo_deterministic');
@@ -56,8 +78,10 @@ export function AppRoutes() {
 
 export default function App() {
   return (
-    <BrowserRouter>
-      <AppRoutes />
-    </BrowserRouter>
+    <ErrorBoundary>
+      <BrowserRouter>
+        <AppRoutes />
+      </BrowserRouter>
+    </ErrorBoundary>
   );
 }

@@ -8,7 +8,7 @@
 
 ## Live Demo & Step-by-Step Video Walkthrough
 
-- **Live Web App:** *Add your Vercel URL after completing Section 10 deployment below*
+- **Live Web App:** https://frontend-ruby-five-86.vercel.app/ *(requires Render backend URL in Vercel `VITE_API_BASE_URL`)*
 - **3–5 Minute Video Demo:** *Add your Unlisted YouTube / Loom / Google Drive link*
 - **Full Script & Narration:** See [`DEMO_SCRIPT.md`](./DEMO_SCRIPT.md)
 - **Ready-to-Upload Test Invoices:** See [`sample_invoices/`](./sample_invoices/)

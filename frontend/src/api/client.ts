@@ -10,8 +10,9 @@ import type {
   ReviewNote,
 } from '../types/invoice';
 
+const RAW_ENV_BASE = (import.meta.env.VITE_API_BASE_URL || '').trim().replace(/\/+$/, '');
 const API_BASE =
-  import.meta.env.VITE_API_BASE_URL ||
+  RAW_ENV_BASE ||
   (typeof window !== 'undefined' && window.location.port === '5173'
     ? 'http://127.0.0.1:8000'
     : '');
@@ -39,9 +40,11 @@ async function request<T>(path: string, init?: RequestInit): Promise<T> {
 
   const text = await res.text();
   let parsed: any = null;
+  let isValidJson = false;
   if (text) {
     try {
       parsed = JSON.parse(text);
+      isValidJson = true;
     } catch {
       parsed = text;
     }
@@ -53,6 +56,14 @@ async function request<T>(path: string, init?: RequestInit): Promise<T> {
         ? parsed.detail
         : parsed?.detail?.message || `Request failed with status ${res.status}`;
     throw new ApiError(message, res.status, parsed?.detail ?? parsed);
+  }
+
+  if (text && !isValidJson) {
+    throw new ApiError(
+      'Backend API is not connected (received HTML/non-JSON response). On Vercel, set VITE_API_BASE_URL to your deployed Render backend URL and redeploy.',
+      res.status,
+      parsed,
+    );
   }
 
   return parsed as T;

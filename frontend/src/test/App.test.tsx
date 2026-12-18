@@ -70,6 +70,25 @@ describe('DashboardPage', () => {
     expect(screen.getAllByText('$4,245.00').length).toBeGreaterThanOrEqual(1);
     expect(screen.getByText(/Demo Deterministic Mode active/i)).toBeInTheDocument();
   });
+
+  it('shows clear configuration error instead of crashing when API returns HTML fallback', async () => {
+    vi.spyOn(globalThis, 'fetch').mockResolvedValueOnce(
+      new Response('<!doctype html><html><body>SPA</body></html>', {
+        status: 200,
+        headers: { 'Content-Type': 'text/html' },
+      }),
+    );
+
+    render(
+      <MemoryRouter>
+        <DashboardPage />
+      </MemoryRouter>,
+    );
+
+    await waitFor(() => {
+      expect(screen.getByText(/Backend API is not connected/i)).toBeInTheDocument();
+    });
+  });
 });
 
 describe('UploadPage', () => {
