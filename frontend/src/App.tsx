@@ -1,0 +1,62 @@
+import { useEffect, useState } from 'react';
+import { BrowserRouter, Route, Routes } from 'react-router-dom';
+import { api } from './api/client';
+import { Layout } from './components/Layout';
+import { DashboardPage } from './pages/DashboardPage';
+import { UploadPage } from './pages/UploadPage';
+import { InvoicesListPage } from './pages/InvoicesListPage';
+import { InvoiceDetailPage } from './pages/InvoiceDetailPage';
+import { DuplicatesPage } from './pages/DuplicatesPage';
+import { AuditHistoryPage } from './pages/AuditHistoryPage';
+import { SettingsPage } from './pages/SettingsPage';
+
+export function AppRoutes() {
+  const [aiMode, setAiMode] = useState('demo_deterministic');
+  const [actor, setActor] = useState(() => localStorage.getItem('invoiceguard_actor') || 'AP Clerk');
+
+  useEffect(() => {
+    api
+      .getSettings()
+      .then((s) => setAiMode(s.ai_mode))
+      .catch(() => {
+        // Keep fallback indicator if backend unreachable during initial render
+      });
+  }, []);
+
+  const handleActorChange = (name: string) => {
+    setActor(name);
+    localStorage.setItem('invoiceguard_actor', name);
+  };
+
+  return (
+    <Layout aiMode={aiMode} actor={actor} onActorChange={handleActorChange}>
+      <Routes>
+        <Route path="/" element={<DashboardPage />} />
+        <Route path="/upload" element={<UploadPage actor={actor} />} />
+        <Route path="/invoices" element={<InvoicesListPage />} />
+        <Route
+          path="/review-queue"
+          element={
+            <InvoicesListPage
+              initialStatus="AWAITING_REVIEW"
+              title="Review Queue"
+              subtitle="Invoices awaiting human inspection, duplicate resolution, or final approval."
+            />
+          }
+        />
+        <Route path="/invoices/:id" element={<InvoiceDetailPage actor={actor} />} />
+        <Route path="/duplicates" element={<DuplicatesPage actor={actor} />} />
+        <Route path="/audit-logs" element={<AuditHistoryPage />} />
+        <Route path="/settings" element={<SettingsPage actor={actor} />} />
+      </Routes>
+    </Layout>
+  );
+}
+
+export default function App() {
+  return (
+    <BrowserRouter>
+      <AppRoutes />
+    </BrowserRouter>
+  );
+}
