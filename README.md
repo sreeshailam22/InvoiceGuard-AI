@@ -154,7 +154,12 @@ source .venv/bin/activate
 pip install -r requirements.txt
 
 # Optional: configure Gemini API key (leave unset to run Demo Deterministic Mode)
-cp ../.env.example .env
+cp .env.example .env
+
+# Database setup: SQLite tables are auto-created on startup in backend/data/invoiceguard.db.
+# To switch to PostgreSQL, set DATABASE_URL=postgresql+psycopg://user:pass@host:5432/db in backend/.env.
+# Optional: pre-load the 7 synthetic sample invoices through the real verification pipeline:
+python -m app.seed
 
 uvicorn app.main:app --reload --host 127.0.0.1 --port 8000
 ```

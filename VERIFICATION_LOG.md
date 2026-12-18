@@ -8,9 +8,9 @@ All tests below were executed directly against the final codebase using syntheti
 
 | Suite | Command | Result |
 |---|---|---|
-| Backend (`pytest`) | `backend/.venv/bin/pytest backend/tests -v` | **13 passed in 11.78s** (0 failed, 0 skipped) |
-| Frontend (`vitest`) | `cd frontend && npm test` | **4 passed in 1.72s** (0 failed, 0 skipped) |
-| Frontend Typecheck & Build | `cd frontend && npm run build` (`tsc -b && vite build`) | **Succeeded in 1.44s** (0 TypeScript errors) |
+| Backend (`pytest`) | `backend/.venv/bin/pytest backend/tests -v` | **14 passed in 11.22s** (0 failed, 0 skipped) |
+| Frontend (`vitest`) | `cd frontend && npm test` | **4 passed in 1.37s** (0 failed, 0 skipped) |
+| Frontend Typecheck & Build | `cd frontend && npm run build` (`tsc -b && vite build`) | **Succeeded in 1.52s** (0 TypeScript errors) |
 
 ---
 

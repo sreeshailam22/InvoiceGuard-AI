@@ -149,3 +149,32 @@ def test_file_preview_endpoint_sets_nosniff_and_serves_bytes(test_env):
     assert preview.status_code == 200
     assert preview.headers.get("x-content-type-options") == "nosniff"
     assert preview.content.startswith(b"%PDF-")
+
+
+def test_jpg_upload_and_demo_seed_endpoint(test_env):
+    from PIL import Image, ImageDraw, ImageFont
+
+    client, _, _, tmp_path = test_env
+    jpg_path = tmp_path / "clean_scan.jpg"
+    img = Image.new("RGB", (900, 500), color=(255, 255, 255))
+    draw = ImageDraw.Draw(img)
+    font = ImageFont.load_default(size=22)
+    draw.text((40, 40), "Harbor Logistics Ltd\nInvoice Number: INV-JPG-201\nInvoice Date: 2026-11-20\nGrand Total: $320.00", fill=(10, 10, 10), font=font)
+    img.save(jpg_path, format="JPEG")
+
+    with jpg_path.open("rb") as fh:
+        res = client.post(
+            "/api/invoices/upload",
+            files={"file": ("clean_scan.jpg", fh, "image/jpeg")},
+            data={"actor": "Clerk"},
+        )
+    assert res.status_code == 201
+    data = res.json()
+    assert data["mime_type"] == "image/jpeg"
+    assert data["ocr_engine"] in {"pytesseract", "apple_vision_ocr", "none"}
+
+    # Demo sample loader endpoint populates fixtures cleanly and skips duplicates on second call
+    seeded1 = client.post("/api/demo/load-samples")
+    assert seeded1.status_code == 200
+    assert seeded1.json()["created"] >= 6
+

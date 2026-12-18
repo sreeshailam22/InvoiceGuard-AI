@@ -6,12 +6,13 @@ import type { InvoiceSummary } from '../types/invoice';
 import { ConfidencePill, ExtractionModeBadge, StatusBadge, formatMoney } from '../components/StatusBadge';
 
 const STATUS_OPTIONS = [
-  'ALL',
-  'Needs Review',
-  'Potential Duplicate',
-  'Ready for Human Approval',
-  'Approved',
-  'Rejected',
+  { value: 'ALL', label: 'All Statuses' },
+  { value: 'AWAITING_REVIEW', label: 'Awaiting Review' },
+  { value: 'Needs Review', label: 'Needs Review' },
+  { value: 'Potential Duplicate', label: 'Potential Duplicate' },
+  { value: 'Ready for Human Approval', label: 'Ready for Human Approval' },
+  { value: 'Approved', label: 'Approved' },
+  { value: 'Rejected', label: 'Rejected' },
 ];
 
 export function InvoicesListPage({ initialStatus = 'ALL', title = 'All Invoices', subtitle = 'Search and inspect every uploaded supplier invoice.' }: {
@@ -24,6 +25,10 @@ export function InvoicesListPage({ initialStatus = 'ALL', title = 'All Invoices'
   const [search, setSearch] = useState('');
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+
+  useEffect(() => {
+    setStatusFilter(initialStatus);
+  }, [initialStatus]);
 
   const load = () => {
     setLoading(true);
@@ -58,16 +63,16 @@ export function InvoicesListPage({ initialStatus = 'ALL', title = 'All Invoices'
         <div className="flex flex-wrap gap-1.5">
           {STATUS_OPTIONS.map((opt) => (
             <button
-              key={opt}
+              key={opt.value}
               type="button"
-              onClick={() => setStatusFilter(opt)}
+              onClick={() => setStatusFilter(opt.value)}
               className={`rounded-lg px-2.5 py-1.5 text-xs font-medium transition-colors ${
-                statusFilter === opt
+                statusFilter === opt.value
                   ? 'bg-slate-900 text-white'
                   : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
               }`}
             >
-              {opt === 'ALL' ? 'All Statuses' : opt}
+              {opt.label}
             </button>
           ))}
         </div>

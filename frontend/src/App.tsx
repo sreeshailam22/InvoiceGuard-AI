@@ -33,11 +33,12 @@ export function AppRoutes() {
       <Routes>
         <Route path="/" element={<DashboardPage />} />
         <Route path="/upload" element={<UploadPage actor={actor} />} />
-        <Route path="/invoices" element={<InvoicesListPage />} />
+        <Route path="/invoices" element={<InvoicesListPage key="all-invoices" />} />
         <Route
           path="/review-queue"
           element={
             <InvoicesListPage
+              key="review-queue"
               initialStatus="AWAITING_REVIEW"
               title="Review Queue"
               subtitle="Invoices awaiting human inspection, duplicate resolution, or final approval."
