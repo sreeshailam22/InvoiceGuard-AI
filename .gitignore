@@ -8,7 +8,12 @@ __pycache__/
 *.db-shm
 backend/data/
 backend/uploads/
+.env
+.env.*
+!.env.example
 backend/.env
+backend/.env.*
+!backend/.env.example
 
 # Node / Frontend
 frontend/node_modules/
