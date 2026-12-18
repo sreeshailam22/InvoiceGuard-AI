@@ -5,11 +5,14 @@ import logging
 from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
+from sqlalchemy import func, select
 
 from app.config import get_settings
-from app.database import init_db
+from app.database import SessionLocal, init_db
+from app.models import Invoice
 from app.routers.invoices import router as invoices_router
 from app.routers.system import audit_router, dashboard_router, duplicates_router, settings_router
+from app.seed import load_sample_invoices
 
 logging.basicConfig(
     level=logging.INFO,
@@ -20,8 +23,14 @@ logger = logging.getLogger("invoiceguard")
 
 @asynccontextmanager
 async def lifespan(_app: FastAPI):
-    get_settings()
+    settings = get_settings()
     init_db()
+    if settings.auto_seed_on_empty:
+        with SessionLocal() as db:
+            count = db.scalar(select(func.count(Invoice.id))) or 0
+            if count == 0:
+                res = load_sample_invoices(db, settings, actor="Auto Demo Seeder")
+                logger.info("Auto-seeded empty database on startup: %s", res)
     logger.info("InvoiceGuard AI backend initialized.")
     yield
 

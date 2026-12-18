@@ -32,6 +32,9 @@ class Settings(BaseSettings):
     default_confidence_threshold: float = 0.80
     default_currency: str = "USD"
 
+    # Demo seeding on fresh empty database (enabled in Docker/Render free tier)
+    auto_seed_on_empty: bool = False
+
     # CORS origins (comma-separated)
     cors_origins: str = "http://localhost:5173,http://127.0.0.1:5173,https://frontend-ruby-five-86.vercel.app"
 
