@@ -11,16 +11,30 @@
 - **Live Web App:** [https://frontend-ruby-five-86.vercel.app/](https://frontend-ruby-five-86.vercel.app/)
 - **Live Backend API & Docs:** [https://invoiceguard-ai-1-btys.onrender.com/docs](https://invoiceguard-ai-1-btys.onrender.com/docs)
 - **GitHub Repository:** [https://github.com/sreeshailam22/InvoiceGuard-AI](https://github.com/sreeshailam22/InvoiceGuard-AI)
-- **3–5 Minute Video Demo:** *Add your Unlisted YouTube / Loom / Google Drive link*
-- **Full Script & Narration:** See [`DEMO_SCRIPT.md`](./DEMO_SCRIPT.md)
+- **Recorded Walkthrough Video (MP4):** [`docs/demo/invoiceguard_walkthrough.mp4`](./docs/demo/invoiceguard_walkthrough.mp4)
+- **Full Narration Script:** See [`DEMO_SCRIPT.md`](./DEMO_SCRIPT.md)
 - **Ready-to-Upload Test Invoices:** See [`sample_invoices/`](./sample_invoices/)
 
-### How the App Works (5-Step Walkthrough)
-1. **Dashboard Overview (`/`):** Shows real-time invoice counts, awaiting-review totals, flagged duplicates, extraction errors, and active extraction mode (`Gemini AI` vs. `Demo Parser`). Click **Load 7 Sample Invoices** on a fresh deployment to populate sample council invoices immediately.
-2. **Upload & Extraction (`/upload`):** Drag and drop any PDF, JPG, or PNG. The backend validates magic bytes, renders/OCRs scanned documents, extracts structured JSON, and assigns honest per-field confidence scores.
-3. **Duplicate Protection (`/duplicates`):** Uploading an identical file (`03_exact_duplicate_copy.pdf`) is blocked immediately with `HTTP 409`. Re-exported copies (`03_duplicate_reexport_same_vendor.pdf`) are flagged as `Potential Duplicate` with approval disabled, while different vendors sharing an invoice number (`06_different_vendor_same_inv_num.pdf`) are not falsely blocked.
-4. **Financial Validation (`/invoices/:id`):** Mathematical discrepancies (`04_math_discrepancy_invoice.pdf`) and messy/blurry scans (`05_poor_quality_scan.png`) are routed to `Needs Review` with transparent explanations—never silently altering extracted values or guessing missing fields.
-5. **Human Correction, Approval & Audit (`/audit-logs`):** Clerks can fix missing/uncertain fields side-by-side with the original document, preserve the unmodified extraction snapshot, add review notes, explicitly approve or reject, and trace every change in Audit History.
+![InvoiceGuard AI Live Walkthrough](./docs/demo/invoiceguard_walkthrough.gif)
+
+### Step-by-Step Live Deployment Screenshots
+1. **Dashboard Overview (`/`)** — Real-time KPIs, status distribution, currency totals, and recent invoices:  
+   ![Dashboard](./docs/screenshots/01_dashboard.png)
+2. **Upload & Live Document Preview (`/upload`)** — Drag-and-drop PDF/JPG/PNG with client-side preview & magic-byte validation:  
+   ![Upload Preview](./docs/screenshots/02_upload_preview.png)
+3. **Exact Duplicate Blocked (`HTTP 409`)** — Uploading an identical file copy (`03_exact_duplicate_copy.pdf`) blocks silent duplicate creation and links to existing Invoice #1:  
+   ![Exact Duplicate Blocked](./docs/screenshots/03_exact_duplicate_blocked.png)
+4. **Review Queue (`/review-queue`)** — Prioritizes `Needs Review`, `Potential Duplicate`, and `Ready for Human Approval`:  
+   ![Review Queue](./docs/screenshots/04_review_queue.png)
+5. **Financial Validation (`/invoices/4`)** — Flags line-item, subtotal, and grand-total discrepancies without altering extracted numbers:  
+   ![Financial Validation](./docs/screenshots/05_invoice_detail_math_validation.png)
+6. **Scanned PNG OCR (`/invoices/5`)** — Runs `pytesseract` OCR on degraded scans, surfaces image quality warnings, and marks uncertain fields (`60%` confidence):  
+   ![Scanned OCR](./docs/screenshots/06_invoice_detail_ocr_scan.png)
+7. **Duplicate Detection Center (`/duplicates`)** — Shows multi-signal match reasons and cross-vendor awareness without false blocks:  
+   ![Duplicate Detection](./docs/screenshots/07_duplicate_detection.png)
+8. **Audit History (`/audit-logs`) & Settings (`/settings`)** — Chronological audit trail and configurable tolerances/security notes:  
+   ![Audit History](./docs/screenshots/08_audit_history.png)
+   ![Settings](./docs/screenshots/09_settings.png)
 
 ---
 

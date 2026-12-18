@@ -2,6 +2,8 @@
 
 This guide is designed so **anyone**—whether a city council finance clerk, manager, or software engineer—can clearly understand the problem, watch the tool catch real errors and duplicates, and see why human approval is always required.
 
+> **Included Visual Proof:** Automated screenshot walkthrough video ([`docs/demo/invoiceguard_walkthrough.mp4`](./docs/demo/invoiceguard_walkthrough.mp4)), animated GIF ([`docs/demo/invoiceguard_walkthrough.gif`](./docs/demo/invoiceguard_walkthrough.gif)), and step-by-step live screenshots ([`docs/screenshots/`](./docs/screenshots/)) captured directly from the deployed Vercel + Render app.
+
 ---
 
 ## Before You Start Recording (30-Second Setup)
